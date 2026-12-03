@@ -36,7 +36,8 @@ final class LocalIndexProvider: OPDSFeedProviding {
 
     private func rootPage() -> CollectionPage {
         guard !library.isEmpty else {
-            return CollectionPage(entries: [.location(CollectionLocation(id: "status:已完结", title: localized("索引尚未就绪"))], next: nil)
+            let placeholder = CollectionLocation(id: "status:已完结", title: localized("索引尚未就绪"))
+            return CollectionPage(entries: [.location(placeholder)], next: nil)
         }
         var entries: [CollectionEntry] = []
         for status in LocalIndexLibrary.statuses {
