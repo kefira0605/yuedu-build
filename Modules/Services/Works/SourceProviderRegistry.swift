@@ -33,6 +33,7 @@ final class SourceProviderRegistry {
         // The same lookup the browse models made before 2a (`connection(id:)`, which also
         // answers for the built-in Gutenberg), then a branch on what it found.
         guard let connection = connections.connection(id: catalogID) else { return nil }
+        if connection.id == LocalIndexLibrary.connectionID { return LocalIndexProvider.shared }
         if connection.id == PublicLibraryID.gutenberg.rawValue { return gutenberg }
         guard connection.kind != .webDAV else { return nil }
         return OPDSProvider(connection: connection, store: connections)
@@ -54,6 +55,10 @@ final class SourceProviderRegistry {
         var providers: [any CollectionBrowsing] = []
         if let shelf { providers.append(ShelfProvider(store: shelf)) }
         for connection in connections.catalogs {
+            if connection.id == LocalIndexLibrary.connectionID {
+                providers.append(LocalIndexProvider.shared)
+                continue
+            }
             switch connection.kind {
             case .webDAV: providers.append(WebDAVProvider(connection: connection, store: connections))
             case .opds, .calibre: providers.append(OPDSProvider(connection: connection, store: connections))

@@ -69,6 +69,12 @@ final class OPDSCatalogStore: @MainActor ObservableObject {
             catalogs[index].username = KeychainHelper.load(account: Self.usernameAccount(catalogs[index].id))
         }
         if needsUsernameMigration { save() }
+        // 云库：把本地索引接成一个内置书库连接，浏览和搜索都走它（见 LocalIndexProvider）。
+        if !catalogs.contains(where: { $0.id == LocalIndexLibrary.connectionID }) {
+            catalogs.insert(OPDSCatalog(id: LocalIndexLibrary.connectionID, name: LocalIndexLibrary.displayName,
+                                        url: LocalIndexLibrary.cloudRoot, sortOrder: -100, kind: .opds), at: 0)
+            save()
+        }
         if importLegacyWebDAV, !defaults.bool(forKey: "remote_library_webdav_migrated") {
             if let url = defaults.string(forKey: "webdav_url"),
                let normalized = OPDSCatalog.normalizedURL(url, kind: .webDAV) {
