@@ -10,6 +10,7 @@
 #define LNPopupDefinitions_h
 
 #import <Foundation/Foundation.h>
+#import "LNGlassCompat.h"
 
 #ifndef NS_SWIFT_UI_ACTOR
 #define NS_SWIFT_UI_ACTOR

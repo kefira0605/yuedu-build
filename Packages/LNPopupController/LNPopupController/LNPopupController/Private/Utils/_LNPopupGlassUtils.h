@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "../LNGlassCompat.h"
 
 NS_ASSUME_NONNULL_BEGIN
 CF_EXTERN_C_BEGIN

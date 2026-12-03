@@ -12,6 +12,11 @@
 
 BOOL LNPopupEnvironmentHasGlass(void)
 {
+#if __IPHONE_OS_VERSION_MAX_ALLOWED < 260000
+	// Built without an iOS 26 SDK: none of the glass classes exist at compile time, so no
+	// glass path can run. Draw the pre-iOS 26 bar instead.
+	return NO;
+#else
 	static BOOL rv;
 	
 	static dispatch_once_t onceToken;
@@ -35,6 +40,7 @@ BOOL LNPopupEnvironmentHasGlass(void)
 	});
 	
 	return rv;
+#endif
 }
 
 @implementation UIVisualEffect (LNPopupSupport)

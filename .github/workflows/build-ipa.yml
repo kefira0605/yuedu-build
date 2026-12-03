@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-arm64
+    runs-on: macos-15-intel
     timeout-minutes: 120
     steps:
       - name: Checkout
@@ -16,7 +16,9 @@ jobs:
       - name: Select Xcode 26.2
         run: |
           ls /Applications | grep -i Xcode || true
-          sudo xcode-select -s /Applications/Xcode_26.2.app
+          if [ -d /Applications/Xcode_26.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.2.app
+          fi
           xcodebuild -version
           xcrun --sdk iphoneos --show-sdk-version
 
