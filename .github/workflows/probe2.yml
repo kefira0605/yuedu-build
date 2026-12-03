@@ -1,0 +1,12 @@
+name: probe2
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - run: |
+          ls /Applications | grep -i xcode
+          for a in /Applications/Xcode*.app; do
+            echo "== $a"; sudo xcode-select -s "$a" 2>/dev/null && xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version
+          done
