@@ -63,9 +63,11 @@ final class ReviewCardGlassView: UIView {
     }
 
     private static var glassEffect: UIVisualEffect {
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             return UIGlassEffect(style: .regular)
         }
+        #endif
         return UIBlurEffect(style: .systemThinMaterial)
     }
 }

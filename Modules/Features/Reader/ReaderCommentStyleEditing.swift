@@ -123,11 +123,15 @@ private struct ReviewCardGlassShape: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        #if compiler(>=6.2)
         if #available(iOS 26.0, *) {
             Color.clear.glassEffect(.regular, in: shape)
         } else {
             shape.fill(.thinMaterial)
         }
+        #else
+        shape.fill(.thinMaterial)
+        #endif
     }
 }
 
