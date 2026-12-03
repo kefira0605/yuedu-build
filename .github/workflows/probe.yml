@@ -2,6 +2,9 @@ name: probe
 on: workflow_dispatch
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: macos-15
+    timeout-minutes: 10
     steps:
-      - run: echo "runner ok"; uname -a
+      - run: |
+          ls /Applications | grep Xcode
+          sudo xcode-select -s /Applications/Xcode_26.2.app && xcodebuild -version
