@@ -90,7 +90,7 @@ struct OpenAICompatibleTTSConfiguration: Sendable, Equatable {
 
 /// The words an instruction-following voice is given for one line.
 enum CloudTTSInstructions {
-    static let narration = "以平穩自然、適合長時間聆聽的語氣朗讀小說旁白。"
+    static let narration = "用平和、穩定的語氣照著文字朗讀，不加多餘情緒，也不要表演。"
 
     static func text(for delivery: TTSDelivery?) -> String {
         guard let delivery else { return narration }

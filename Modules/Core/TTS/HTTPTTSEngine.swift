@@ -100,7 +100,8 @@ final class HTTPTTSEngine: NSObject, TTSPlayable {
 
     /// 段间停顿（秒）。MiMo 等 HTTP 语音按 300 字切块并「无缝排队」，导致上一段刚读完
     /// 下一段立刻接上；系统语音在标点处自带停顿，这里只补块与块之间的静默。
-    private let paragraphGapSeconds: TimeInterval = 0.5
+    /// 0.9 秒：拉到接近有声书的段间呼吸，又不至于让长段落被切碎后听起来一顿一顿。
+    private let paragraphGapSeconds: TimeInterval = 0.9
 
     init(audioProvider: TTSAudioProvider? = nil) {
         self.injectedAudioProvider = audioProvider
